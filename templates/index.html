@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="ru" id="html-root">
+
+<!-- Название и настройки сайта -->
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{site_name}} | {{site_slogan}}</title>
+    <meta name="description" content="Панель управления аккаунтом с вкладками для различных разделов">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#3b82f6",
+                        secondary: "#1e40af",
+                        accent: "#f59e0b",
+                        dark: "#1f2937",
+                        light: "#f9fafb"
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'card': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
+                        'hover': '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .tab-button.active {
+            position: relative;
+        }
+        
+        .tab-button.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background-color: #3b82f6;
+            border-radius: 3px 3px 0 0;
+        }
+
+        /* ===== ТЁМНАЯ ТЕМА ===== */
+        html.dark body                       { background-color: #111827 !important; color: #f3f4f6 !important; }
+        html.dark header                     { background-color: #1f2937 !important; box-shadow: 0 1px 0 #374151 !important; }
+        html.dark footer                     { background-color: #030712 !important; }
+        html.dark .bg-white                  { background-color: #1f2937 !important; }
+        html.dark .bg-gray-50                { background-color: #111827 !important; }
+        html.dark .bg-gray-100               { background-color: #374151 !important; }
+        html.dark .bg-gray-200               { background-color: #4b5563 !important; }
+        html.dark .text-dark,
+        html.dark .text-gray-800,
+        html.dark .text-gray-900             { color: #f9fafb !important; }
+        html.dark .text-gray-700             { color: #d1d5db !important; }
+        html.dark .text-gray-600             { color: #9ca3af !important; }
+        html.dark .text-gray-500             { color: #6b7280 !important; }
+        html.dark .text-gray-400             { color: #9ca3af !important; }
+        html.dark .border-gray-100,
+        html.dark .border-gray-200,
+        html.dark .border-gray-300           { border-color: #374151 !important; }
+        html.dark .border-t,
+        html.dark .border-b                  { border-color: #374151; }
+        html.dark .divide-gray-100 > * + *   { border-color: #374151 !important; }
+        html.dark .hover\:bg-gray-50:hover,
+        html.dark .hover\:bg-gray-200:hover  { background-color: #374151 !important; }
+        html.dark .bg-blue-50                { background-color: #1e3a5f !important; }
+        html.dark .text-blue-800             { color: #93c5fd !important; }
+        html.dark .text-blue-600             { color: #60a5fa !important; }
+        html.dark .text-blue-700             { color: #93c5fd !important; }
+        html.dark .bg-green-50               { background-color: #052e16 !important; }
+        html.dark .text-green-800,
+        html.dark .text-green-700            { color: #86efac !important; }
+        html.dark .bg-yellow-50              { background-color: #422006 !important; }
+        html.dark .text-yellow-800,
+        html.dark .text-yellow-700           { color: #fde68a !important; }
+        html.dark .bg-red-50                 { background-color: #450a0a !important; }
+        html.dark .text-red-800,
+        html.dark .text-red-700              { color: #fca5a5 !important; }
+        html.dark .bg-orange-50              { background-color: #431407 !important; }
+        html.dark .text-orange-800,
+        html.dark .text-orange-700           { color: #fdba74 !important; }
+        html.dark input[type="text"],
+        html.dark input[type="number"],
+        html.dark input[type="email"],
+        html.dark input[type="password"]     { background-color: #374151 !important; color: #f3f4f6 !important; border-color: #4b5563 !important; }
+        html.dark .tab-button.active         { background-color: #1e3a5f !important; }
+        html.dark .tab-button.active::after  { background-color: #60a5fa !important; }
+        html.dark .shadow-card               { box-shadow: 0 4px 6px rgba(0,0,0,0.5) !important; }
+        html.dark .border-dashed             { border-color: #4b5563 !important; }
+        html.dark .border                    { border-color: #374151 !important; }
+        html.dark .border-green-300          { border-color: #166534 !important; }
+        html.dark .border-red-300            { border-color: #991b1b !important; }
+        html.dark .border-blue-200           { border-color: #1e40af !important; }
+        html.dark .border-orange-200         { border-color: #9a3412 !important; }
+    </style>
+</head>
+
+<!-- Сайт -->
+<body class="min-h-screen bg-gray-50 text-gray-800">
+    <!-- Верхнее окно -->
+    <header class="bg-white shadow-sm sticky top-0 z-10">
+        <!-- Отступ от краёв -->
+        <div class="container mx-auto px-4 py-4">
+            <!-- Отступ от центра -->
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <!-- Сайт левый верхний угол -->
+                <div class="flex items-center space-x-3 mb-4 md:mb-0">
+                    <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
+                        <i class="fas fa-user text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-dark">{{site_name}}</h1>
+                        <p class="text-sm text-gray-500">{{site_slogan}}</p>
+                    </div>
+                </div>
+                <!-- Правая часть шапки: Профиль или Кнопки входа -->
+                <div class="relative">
+                    {% if is_auth %}
+                        <!-- Авторизован -->
+                        <button id="profileBtn" class="flex items-center space-x-3 bg-gray-100 rounded-full px-4 py-2 hover:bg-gray-200 transition-all cursor-pointer border-none outline-none">
+                            <img src="{{ '/' + user_avatar if user_avatar and user_avatar != 'None' else 'https://i.pinimg.com/736x/5f/f4/dd/5ff4dd51d057855e749c80854d7e4560.jpg' }}"  alt="Аватар" class="w-8 h-8 rounded-full object-cover shadow-sm">
+                            <span id="header-username" class="font-medium text-gray-700">{{user_name}} {{user_family}}</span>
+                            <i class="fas fa-chevron-down text-gray-500 text-xs"></i>
+                        </button>
+                            <!-- Меню профиля -->
+                            <div id="dropdownMenu" class="hidden absolute right-0 mt-2 w-56 bg-white shadow-xl rounded-xl border border-gray-100 z-50 overflow-hidden">
+                                <!-- Секция смены аватара внутри меню -->
+                                <div class="px-4 py-4 bg-gray-50 border-b border-gray-100">
+                                    <p class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-3">Управление фото</p>
+                                    <div class="flex flex-col items-center space-y-3">
+                                        <div class="relative">
+                                            <img src="{{ '/' + user_avatar if user_avatar and user_avatar != 'None' else 'https://i.pinimg.com/736x/5f/f4/dd/5ff4dd51d057855e749c80854d7e4560.jpg' }}"  alt="Аватар" class="w-16 h-16 rounded-full object-cover border-2 border-white shadow-md">
+                                            <div class="absolute bottom-0 right-0 w-4 h-4 bg-green-500 border-2 border-white rounded-full"></div>
+                                        </div>
+                                        <form action="/upload_avatar" method="POST" enctype="multipart/form-data" class="w-full">
+                                            <label class="flex items-center justify-center space-x-2 w-full px-3 py-2 bg-white border border-gray-200 rounded-lg shadow-sm cursor-pointer hover:bg-blue-50 hover:border-blue-200 hover:text-blue-600 transition-all group">
+                                                <i class="fas fa-image text-gray-400 group-hover:text-blue-500 text-xs"></i>
+                                                <span class="text-[11px] font-semibold text-gray-600 group-hover:text-blue-600">Выбрать новое фото</span>
+                                                <input type="file" name="avatar_file" class="hidden" accept="image/*" onchange="this.form.submit()">
+                                            </label>
+                                        </form>
+                                    </div>
+                                </div>
+                                <!-- Ссылки меню -->
+                                <div class="py-1">
+                                    <a href="javascript:void(0)" onclick="openTabFromMenu('account')" class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-blue-50">
+                                        <i class="fas fa-user-circle mr-3 text-gray-400"></i> Мой профиль
+                                    </a>
+                                    <a href="javascript:void(0)" onclick="openTabFromMenu('settings')" class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-blue-50">
+                                        <i class="fas fa-cog mr-3 text-gray-400"></i> Настройки
+                                    </a>
+                                    <hr class="my-1 border-gray-100">
+                                    <a href="/logout" class="flex items-center px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors">
+                                        <i class="fas fa-sign-out-alt mr-3 text-red-400"></i> Выйти
+                                    </a>
+                                </div>
+                            </div>
+                    {% else %}
+                        <!-- Гость -->
+                        <div class="flex items-center space-x-3">
+                            <a href="/login" class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">
+                                Войти
+                            </a>
+                            <a href="/register" class="px-5 py-2 text-sm font-semibold text-white bg-blue-600 rounded-full hover:bg-blue-700 transition-all shadow-md hover:shadow-lg">
+                                Зарегистрироваться
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основная страница -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Отступ по бокам -->
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Левое меню -->
+            <aside class="lg:w-1/4">
+                <!-- Кнопки и информация -->
+                <div class="bg-white rounded-xl shadow-card overflow-hidden">
+                    <div class="p-6 border-b">
+                        <h2 class="text-lg font-semibold text-dark">Навигация</h2>
+                        <p class="text-sm text-gray-500 mt-1">Выберите раздел для управления</p>
+                    </div>
+                    
+                    <nav>
+                        <ul id="tabs-list" class="divide-y divide-gray-100"></ul>
+                    </nav>
+
+                    <div class="p-6 border-t">
+                        <div class="bg-blue-50 rounded-lg p-4">
+                            <h3 class="font-medium text-blue-800">Новые возможности</h3>
+                            <p class="text-sm text-blue-600 mt-1">Скоро появятся дополнительные разделы для расширенной настройки аккаунта.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Статистика -->
+                <div class="bg-white rounded-xl shadow-card p-6 mt-6">
+                    <h3 class="font-semibold text-dark mb-4">Краткая статистика</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-600">Завершено задач</span>
+                                <span class="font-medium">0/30</span>
+                            </div>
+                            <div class="h-2 bg-gray-200 rounded-full mt-1 overflow-hidden">
+                                <div class="h-full bg-primary rounded-full" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <div class="lg:w-3/4">
+                <!-- Tab Content Container -->
+                <div id="tab-content-container" class="space-y-8"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Нижнее окно -->
+    <footer class="bg-dark text-white mt-12">
+        <!-- Отступ от краёв -->
+        <div class="container mx-auto px-4 py-8">
+            <!-- Верхняя часть -->
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+                            <i class="fas fa-user text-primary text-lg"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold">{{site_name}}</h2>
+                            <p class="text-gray-300 text-sm">{{site_slogan}}</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex flex-wrap gap-6">
+                    <ul id="footer-links" class="flex flex-wrap gap-6"></ul>
+                </div>
+            </div>
+            <!-- Нижняя часть -->
+            <div class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-400 text-sm">
+                <p class="mt-2">Версия {{site_version}}-{{site_version_info}}.</p>
+                <p>&copy; {{year}} {{site_name}}. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- HTML решателя квадратных уравнений -->
+    <script>
+        const quadraticSolverHtml = `
+        <div class="space-y-6">
+            <div class="bg-white rounded-xl shadow-card p-6">
+                <h3 class="text-lg font-semibold text-dark mb-1">Квадратное уравнение</h3>
+                <p class="text-gray-500 text-sm mb-6">Введите коэффициенты уравнения вида <strong>ax² + bx + c = 0</strong></p>
+
+                <div class="flex items-center justify-center bg-gray-50 rounded-lg px-4 py-5 mb-6 text-xl font-mono font-semibold text-gray-700 flex-wrap gap-1 select-none">
+                    <span id="eq-a" class="text-blue-600">a</span><span>x²</span>
+                    <span class="mx-1">+</span>
+                    <span id="eq-b" class="text-green-600">b</span><span>x</span>
+                    <span class="mx-1">+</span>
+                    <span id="eq-c" class="text-orange-500">c</span>
+                    <span class="ml-1">= 0</span>
+                </div>
+
+                <div class="grid grid-cols-3 gap-4 mb-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-600 mb-2">
+                            <span class="text-blue-600 font-bold">a</span> — при x²
+                        </label>
+                        <input type="number" id="coef-a" placeholder="a ≠ 0" step="any"
+                            class="w-full border-2 border-blue-200 rounded-lg px-3 py-3 text-center text-lg font-semibold focus:outline-none focus:border-blue-500 transition-colors"
+                            oninput="updateEquationDisplay()">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-600 mb-2">
+                            <span class="text-green-600 font-bold">b</span> — при x
+                        </label>
+                        <input type="number" id="coef-b" placeholder="b" step="any"
+                            class="w-full border-2 border-green-200 rounded-lg px-3 py-3 text-center text-lg font-semibold focus:outline-none focus:border-green-500 transition-colors"
+                            oninput="updateEquationDisplay()">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-600 mb-2">
+                            <span class="text-orange-500 font-bold">c</span> — свободный
+                        </label>
+                        <input type="number" id="coef-c" placeholder="c" step="any"
+                            class="w-full border-2 border-orange-200 rounded-lg px-3 py-3 text-center text-lg font-semibold focus:outline-none focus:border-orange-500 transition-colors"
+                            oninput="updateEquationDisplay()">
+                    </div>
+                </div>
+
+                <button onclick="solveQuadratic()"
+                    class="w-full py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 active:bg-blue-800 transition-all shadow-md hover:shadow-lg flex items-center justify-center space-x-2">
+                    <i class="fas fa-calculator"></i>
+                    <span>Решить уравнение</span>
+                </button>
+            </div>
+
+            <div id="quadratic-result"></div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-card p-6">
+            <div class="flex items-center justify-between mb-1">
+                <h3 class="text-lg font-semibold text-dark">Задачник</h3>
+                <span id="practice-score" class="text-sm font-medium text-gray-500 bg-gray-100 px-3 py-1 rounded-full">0 / 8</span>
+            </div>
+            <p class="text-gray-500 text-sm mb-5">Решите уравнения самостоятельно и введите ответ в поле</p>
+            <div id="practice-container" class="space-y-4"></div>
+        </div>`;
+    </script>
+
+    <!-- HTML настроек -->
+    <script>
+        const settingsHtml = `
+        <div class="space-y-6">
+            <div class="bg-white rounded-xl shadow-card p-6">
+                <h3 class="text-lg font-semibold text-dark mb-1">Внешний вид</h3>
+                <p class="text-gray-500 text-sm mb-5">Выберите тему оформления интерфейса</p>
+                <div class="grid grid-cols-2 gap-3">
+                    <button id="btn-theme-light" onclick="setTheme('light')"
+                        class="flex items-center justify-center gap-3 py-4 px-4 rounded-xl border-2 transition-all font-medium text-gray-700">
+                        <i class="fas fa-sun text-yellow-500 text-lg"></i>
+                        <span>Светлая</span>
+                    </button>
+                    <button id="btn-theme-dark" onclick="setTheme('dark')"
+                        class="flex items-center justify-center gap-3 py-4 px-4 rounded-xl border-2 transition-all font-medium text-gray-700">
+                        <i class="fas fa-moon text-blue-400 text-lg"></i>
+                        <span>Тёмная</span>
+                    </button>
+                </div>
+            </div>
+            {% if is_auth %}
+            <div class="bg-white rounded-xl shadow-card p-6">
+                <h3 class="text-lg font-semibold text-dark mb-1">Данные профиля</h3>
+                <p class="text-gray-500 text-sm mb-5">Изменить имя и фамилию</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-600 mb-2">Имя</label>
+                        <input type="text" id="profile-name" value="{{user_name}}"
+                            class="w-full border-2 border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500 transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-600 mb-2">Фамилия</label>
+                        <input type="text" id="profile-family" value="{{user_family}}"
+                            class="w-full border-2 border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500 transition-colors">
+                    </div>
+                </div>
+                <div class="mb-5">
+                    <label class="block text-sm font-medium text-gray-600 mb-2">Email</label>
+                    <input type="email" id="profile-mail" value="{{user_mail}}"
+                        class="w-full border-2 border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500 transition-colors">
+                </div>
+                <div id="profile-save-msg" class="mb-3 text-sm"></div>
+                <button onclick="saveProfile()"
+                    class="flex items-center gap-2 px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-all shadow-md">
+                    <i class="fas fa-save"></i> Сохранить изменения
+                </button>
+            </div>
+            <div class="bg-white rounded-xl shadow-card p-6">
+                <h3 class="text-lg font-semibold text-dark mb-1">Фото профиля</h3>
+                <p class="text-gray-500 text-sm mb-5">Загрузите изображение в формате JPG или PNG</p>
+                <div class="flex items-center gap-6">
+                    <img src="{{ '/' + user_avatar if user_avatar and user_avatar != 'None' else 'https://i.pinimg.com/736x/5f/f4/dd/5ff4dd51d057855e749c80854d7e4560.jpg' }}"
+                        alt="Аватар"
+                        class="w-24 h-24 rounded-full object-cover border-4 border-gray-100 shadow-md flex-shrink-0">
+                    <div class="flex-1">
+                        <form action="/upload_avatar" method="POST" enctype="multipart/form-data">
+                            <label class="flex items-center justify-center gap-3 w-full px-4 py-5 bg-gray-50 border-2 border-dashed border-gray-300 rounded-xl cursor-pointer hover:bg-blue-50 hover:border-blue-400 transition-all group">
+                                <i class="fas fa-cloud-upload-alt text-2xl text-gray-400 group-hover:text-blue-500"></i>
+                                <div>
+                                    <p class="font-semibold text-gray-700 group-hover:text-blue-600">Выбрать новое фото</p>
+                                    <p class="text-xs text-gray-400 mt-0.5">JPG, PNG до 5 МБ</p>
+                                </div>
+                                <input type="file" name="avatar_file" class="hidden" accept="image/*" onchange="this.form.submit()">
+                            </label>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>`;
+    </script>
+
+    <!-- Кнопки в меню -->
+    <script>
+        const tabsData = [
+            // Окно аккаунта
+            {
+                "id": "account",
+                "label": "Аккаунт", 
+                "icon": "fas fa-user-circle", 
+                "active": true,
+                "content": {
+                    "title": "Управление аккаунтом",
+                    "description": "Настройте личную информацию, безопасность и предпочтения вашего аккаунта",
+                    "sections": [
+                        {
+                            "title": "Личная информация",
+                            "items": [
+                                { "label": "Имя и фамилия", "value": "{{user_name}} {{user_family}}", "editable": false, "valueId": "account-fullname" },
+                                { "label": "Электронная почта", "value": "{{user_mail}}", "editable": false, "valueId": "account-email" },
+                                { "label": "Дата регистрации", "value": "{{user_create_date}}", "editable": false }
+                            ]
+                        },
+                        {
+                            "title": "Безопасность",
+                            "items": [
+                                { "label": "Последний вход", "value": "{{user_last_visit}}", "editable": false },
+                            ]
+                        }
+                    ],
+                    "actions": [
+                        // { "label": "Сохранить изменения", "icon": "fas fa-save", "type": "primary" },
+                        // { "label": "Сменить пароль", "icon": "fas fa-key", "type": "secondary" },
+                    ]
+                }
+            },
+            // Окно настроек
+            {
+                "id": "settings",
+                "label": "Настройки",
+                "icon": "fas fa-cog",
+                "active": false,
+                "customHtml": settingsHtml,
+                "content": {
+                    "title": "Настройки",
+                    "description": "Тема оформления, данные профиля и фото",
+                    "sections": []
+                }
+            },
+            // Окно задач
+            {
+                "id": "tasks",
+                "label": "Задачи",
+                "icon": "fas fa-calculator",
+                "active": false,
+                "customHtml": quadraticSolverHtml,
+                "content": {
+                    "title": "Задачи",
+                    "description": "Решение математических задач онлайн",
+                    "sections": []
+                }
+            }
+        ];
+    </script>
+
+    <!-- Кнопки на нижнем окне, верхняя часть -->
+    <script>
+        const footerLinksData = [];
+    </script>
+
+    <!-- Кнопка аккаунта в верхней левой части сайта -->
+    <script>
+        const btn = document.getElementById('profileBtn');
+        const menu = document.getElementById('dropdownMenu');
+
+        if (btn && menu) {
+            btn.addEventListener('click', (event) => {
+                event.stopPropagation();
+                menu.classList.toggle('hidden');
+            });
+
+            document.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        }
+    </script>
+
+    <!-- Функции отображения -->
+    <script>
+        // Функция отображения кнопок в меню
+        function renderTabs(tabs) {
+            return tabs.map(tab => `
+                <li>
+                    <button
+                        class="tab-button w-full text-left px-6 py-4 flex items-center space-x-3 hover:bg-gray-50 transition-colors ${tab.active ? 'active bg-blue-50 text-primary font-medium' : 'text-gray-600'}"
+                        data-tab="${tab.id}">
+                        <i class="${tab.icon} ${tab.active ? 'text-primary' : 'text-gray-400'} text-lg w-6"></i>
+                        <span>${tab.label}</span>
+                        ${tab.id.includes('future') ? '<span class="ml-auto text-xs bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full">Скоро</span>' : ''}
+                    </button>
+                </li>
+            `).join("");
+        }
+
+        // Функция отображения данных после выбора раздела
+        function renderTabContent(tab) {
+            if (tab.customHtml) {
+                return `
+                    <div id="tab-${tab.id}" class="tab-content ${tab.active ? 'active' : ''}">
+                        <div class="mb-8">
+                            <h2 class="text-2xl font-bold text-dark">${tab.content.title}</h2>
+                            <p class="text-gray-600 mt-2">${tab.content.description}</p>
+                        </div>
+                        ${tab.customHtml}
+                    </div>
+                `;
+            }
+
+            const sectionsHtml = tab.content.sections.map(section => `
+                <div class="bg-white rounded-xl shadow-card p-6">
+                    <h3 class="text-lg font-semibold text-dark mb-4">${section.title}</h3>
+                    <div class="space-y-4">
+                        ${section.items.map(item => `
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between py-3 border-b border-gray-100 last:border-0">
+                                <div class="mb-2 sm:mb-0">
+                                    <span class="font-medium text-gray-700">${item.label}</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <span ${item.valueId ? `id="${item.valueId}"` : ''} class="text-gray-900 ${item.editable ? 'font-medium' : ''}">${item.value}</span>
+                                    ${item.editable ?
+                                        '<button class="ml-3 text-primary hover:text-secondary transition-colors"><i class="fas fa-edit"></i></button>' :
+                                        ''
+                                    }
+                                </div>
+                            </div>
+                        `).join("")}
+                    </div>
+                </div>
+            `).join("");
+
+            const actionsHtml = tab.content.actions.map(action => `
+                <button class="px-5 py-2.5 rounded-lg flex items-center space-x-2 transition-all ${
+                    action.type === 'primary' ? 'bg-primary text-white hover:bg-secondary' :
+                    action.type === 'secondary' ? 'bg-gray-100 text-gray-800 hover:bg-gray-200' :
+                    'border border-gray-300 text-gray-700 hover:bg-gray-50'
+                }">
+                    <i class="${action.icon}"></i>
+                    <span>${action.label}</span>
+                </button>
+            `).join("");
+
+            return `
+                <div id="tab-${tab.id}" class="tab-content ${tab.active ? 'active' : ''}">
+                    <div class="mb-8">
+                        <h2 class="text-2xl font-bold text-dark">${tab.content.title}</h2>
+                        <p class="text-gray-600 mt-2">${tab.content.description}</p>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        ${sectionsHtml}
+                    </div>
+                    
+                    <div class="mt-8 pt-6 border-t border-gray-200">
+                        <div class="flex flex-wrap gap-3">
+                            ${actionsHtml}
+                        </div>
+                    </div>
+                    
+                    ${tab.id.includes('future') ? `
+                        <div class="mt-8 bg-yellow-50 border border-yellow-200 rounded-xl p-6">
+                            <div class="flex items-start space-x-4">
+                                <i class="fas fa-tools text-yellow-600 text-xl mt-1"></i>
+                                <div>
+                                    <h3 class="font-semibold text-yellow-800">Раздел в разработке</h3>
+                                    <p class="text-yellow-700 mt-1">Данный раздел активно разрабатывается. Полная функциональность будет доступна в ближайших обновлениях.</p>
+                                    <div class="mt-3 flex items-center text-sm text-yellow-600">
+                                        <i class="fas fa-clock mr-2"></i>
+                                        <span>Ориентировочный срок запуска: Q3 2024</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        // Функция отображения кнопок на нижней части сайта, верхняя часть
+        function renderFooterLinks(links) {
+            return links.map(link => `
+                <li>
+                    <a href="${link.href}" class="flex items-center space-x-2 text-gray-300 hover:text-white transition-colors">
+                        <i class="${link.icon}"></i>
+                        <span>${link.label}</span>
+                    </a>
+                </li>
+            `).join("");
+        }
+    </script>
+
+    <!-- Рендеринг -->
+    <script>
+        document.getElementById("tabs-list").innerHTML = renderTabs(tabsData);
+        document.getElementById("tab-content-container").innerHTML = tabsData.map(tab => renderTabContent(tab)).join("");
+        document.getElementById("footer-links").innerHTML = renderFooterLinks(footerLinksData);
+
+        // Применить тёмную тему немедленно (без вызова функций, они определены позже)
+        const _savedTheme = localStorage.getItem('theme') || 'light';
+        document.getElementById('html-root').classList.toggle('dark', _savedTheme === 'dark');
+    </script>
+
+    <!-- Вкладки в меню -->
+    <script>
+        // Функция переключения вкладок
+        document.addEventListener("click", function(event) {
+            const tabButton = event.target.closest(".tab-button");
+            if (!tabButton) return;
+            
+            const tabId = tabButton.getAttribute("data-tab");
+            
+            // Обновить активную вкладку
+            document.querySelectorAll(".tab-button").forEach(btn => {
+                btn.classList.remove("active", "bg-blue-50", "text-primary", "font-medium");
+                btn.classList.add("text-gray-600");
+                btn.querySelector("i").classList.remove("text-primary");
+                btn.querySelector("i").classList.add("text-gray-400");
+            });
+            
+            tabButton.classList.add("active", "bg-blue-50", "text-primary", "font-medium");
+            tabButton.classList.remove("text-gray-600");
+            tabButton.querySelector("i").classList.add("text-primary");
+            tabButton.querySelector("i").classList.remove("text-gray-400");
+
+            // Обновить содержимое активной вкладки
+            document.querySelectorAll(".tab-content").forEach(content => {
+                content.classList.remove("active");
+            });
+            
+            const activeContent = document.getElementById(`tab-${tabId}`);
+            if (activeContent) {
+                activeContent.classList.add("active");
+            }
+            
+            event.preventDefault();
+        });
+    </script>
+
+    <!-- Остальное -->
+    <script>
+        // Навигация по всем ссылкам
+        document.addEventListener("click", function(event) {
+            const link = event.target.closest("a[href^='#']");
+            if (!link) return;
+            
+            event.preventDefault();
+            const targetId = link.getAttribute("href").substring(1);
+
+            if (targetId) {
+                const tabButton = document.querySelector(`.tab-button[data-tab="${targetId}"]`);
+                if (tabButton) {
+                    tabButton.click();
+                    return;
+                }
+
+                const target = document.getElementById(targetId);
+                if (target) {
+                    target.scrollIntoView({ behavior: "smooth", block: "start" });
+                }
+            }
+        });
+    </script>
+
+    <!-- Решатель квадратных уравнений -->
+    <script>
+        function updateEquationDisplay() {
+            const a = document.getElementById('coef-a').value;
+            const b = document.getElementById('coef-b').value;
+            const c = document.getElementById('coef-c').value;
+            document.getElementById('eq-a').textContent = (a !== '' ? a : 'a');
+            document.getElementById('eq-b').textContent = (b !== '' ? b : 'b');
+            document.getElementById('eq-c').textContent = (c !== '' ? c : 'c');
+        }
+
+        function fmtNum(n) {
+            return Number.isInteger(n) ? n : parseFloat(n.toFixed(6));
+        }
+
+        function solveQuadratic() {
+            const a = document.getElementById('coef-a').value.trim();
+            const b = document.getElementById('coef-b').value.trim();
+            const c = document.getElementById('coef-c').value.trim();
+            const resultDiv = document.getElementById('quadratic-result');
+
+            if (a === '' || b === '' || c === '') {
+                resultDiv.innerHTML = `
+                    <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-5 flex items-center space-x-3">
+                        <i class="fas fa-exclamation-triangle text-yellow-500 text-xl"></i>
+                        <p class="text-yellow-800 font-medium">Введите все три коэффициента a, b и c</p>
+                    </div>`;
+                return;
+            }
+
+            resultDiv.innerHTML = `
+                <div class="bg-white rounded-xl shadow-card p-6 flex items-center justify-center space-x-3 text-gray-500">
+                    <i class="fas fa-spinner fa-spin text-blue-500 text-xl"></i>
+                    <span>Вычисляем...</span>
+                </div>`;
+
+            const formData = new FormData();
+            formData.append('a', a);
+            formData.append('b', b);
+            formData.append('c', c);
+
+            fetch('/solve_quadratic', { method: 'POST', body: formData })
+                .then(r => r.json())
+                .then(data => {
+                    if (!data.success) {
+                        resultDiv.innerHTML = `
+                            <div class="bg-red-50 border border-red-200 rounded-xl p-5 flex items-center space-x-3">
+                                <i class="fas fa-times-circle text-red-500 text-xl"></i>
+                                <p class="text-red-800 font-medium">${data.error}</p>
+                            </div>`;
+                        return;
+                    }
+
+                    const D = fmtNum(data.discriminant);
+                    const A = fmtNum(data.a), B = fmtNum(data.b), C = fmtNum(data.c);
+
+                    let rootsHtml = '';
+                    let headerClass = '';
+                    let headerText = '';
+                    let headerIcon = '';
+
+                    if (data.type === 'two_roots') {
+                        headerClass = 'bg-green-50 border-green-200';
+                        headerIcon = '<i class="fas fa-check-circle text-green-500 text-2xl"></i>';
+                        headerText = '<span class="font-semibold text-green-800">Два различных вещественных корня</span>';
+                        rootsHtml = `
+                            <div class="grid grid-cols-2 gap-4 mt-4">
+                                <div class="bg-blue-50 rounded-lg p-4 text-center">
+                                    <p class="text-xs text-blue-500 font-medium uppercase tracking-wider mb-1">x₁</p>
+                                    <p class="text-3xl font-bold text-blue-700">${fmtNum(data.x1)}</p>
+                                </div>
+                                <div class="bg-blue-50 rounded-lg p-4 text-center">
+                                    <p class="text-xs text-blue-500 font-medium uppercase tracking-wider mb-1">x₂</p>
+                                    <p class="text-3xl font-bold text-blue-700">${fmtNum(data.x2)}</p>
+                                </div>
+                            </div>`;
+                    } else if (data.type === 'one_root') {
+                        headerClass = 'bg-blue-50 border-blue-200';
+                        headerIcon = '<i class="fas fa-dot-circle text-blue-500 text-2xl"></i>';
+                        headerText = '<span class="font-semibold text-blue-800">Один корень (кратный)</span>';
+                        rootsHtml = `
+                            <div class="mt-4">
+                                <div class="bg-blue-50 rounded-lg p-4 text-center">
+                                    <p class="text-xs text-blue-500 font-medium uppercase tracking-wider mb-1">x₁ = x₂</p>
+                                    <p class="text-3xl font-bold text-blue-700">${fmtNum(data.x1)}</p>
+                                </div>
+                            </div>`;
+                    } else {
+                        headerClass = 'bg-orange-50 border-orange-200';
+                        headerIcon = '<i class="fas fa-infinity text-orange-500 text-2xl"></i>';
+                        headerText = '<span class="font-semibold text-orange-800">Нет вещественных корней</span>';
+                        rootsHtml = `
+                            <div class="mt-4 grid grid-cols-2 gap-4">
+                                <div class="bg-orange-50 rounded-lg p-4 text-center">
+                                    <p class="text-xs text-orange-500 font-medium uppercase tracking-wider mb-1">x₁</p>
+                                    <p class="text-lg font-bold text-orange-700">${fmtNum(data.real)} + ${fmtNum(data.imag)}i</p>
+                                </div>
+                                <div class="bg-orange-50 rounded-lg p-4 text-center">
+                                    <p class="text-xs text-orange-500 font-medium uppercase tracking-wider mb-1">x₂</p>
+                                    <p class="text-lg font-bold text-orange-700">${fmtNum(data.real)} − ${fmtNum(data.imag)}i</p>
+                                </div>
+                            </div>`;
+                    }
+
+                    resultDiv.innerHTML = `
+                        <div class="bg-white rounded-xl shadow-card p-6">
+                            <h3 class="text-lg font-semibold text-dark mb-4">Решение</h3>
+
+                            <div class="space-y-3 mb-5 text-sm text-gray-700 bg-gray-50 rounded-lg p-4 font-mono">
+                                <p><span class="text-gray-400">// Уравнение:</span></p>
+                                <p class="font-semibold">${A}x² + ${B}x + ${C} = 0</p>
+                                <p class="mt-2"><span class="text-gray-400">// Дискриминант:</span></p>
+                                <p>D = b² − 4ac = ${B}² − 4·${A}·${C}</p>
+                                <p>D = ${B*B} − ${4*A*C} = <strong class="${D > 0 ? 'text-green-600' : D === 0 ? 'text-blue-600' : 'text-orange-600'}">${D}</strong></p>
+                            </div>
+
+                            <div class="border rounded-xl p-5 ${headerClass}">
+                                <div class="flex items-center space-x-3 mb-1">
+                                    ${headerIcon}
+                                    ${headerText}
+                                </div>
+                                <p class="text-xs text-gray-500 ml-9">D ${D > 0 ? '> 0' : D === 0 ? '= 0' : '< 0'}</p>
+                                ${rootsHtml}
+                            </div>
+                        </div>`;
+                })
+                .catch(() => {
+                    resultDiv.innerHTML = `
+                        <div class="bg-red-50 border border-red-200 rounded-xl p-5 flex items-center space-x-3">
+                            <i class="fas fa-times-circle text-red-500 text-xl"></i>
+                            <p class="text-red-800 font-medium">Ошибка соединения с сервером</p>
+                        </div>`;
+                });
+        }
+    </script>
+
+    <!-- Тема, профиль, задачник -->
+    <script>
+        // ===== ТЕМА =====
+        function setTheme(theme) {
+            localStorage.setItem('theme', theme);
+            document.getElementById('html-root').classList.toggle('dark', theme === 'dark');
+            updateThemeButtons(theme);
+        }
+
+        function updateThemeButtons(theme) {
+            const lightBtn = document.getElementById('btn-theme-light');
+            const darkBtn  = document.getElementById('btn-theme-dark');
+            if (!lightBtn || !darkBtn) return;
+            const activeClass   = ['border-blue-500', 'bg-blue-50', 'text-blue-700'];
+            const inactiveClass = ['border-gray-200', 'text-gray-700'];
+            if (theme === 'dark') {
+                lightBtn.classList.remove(...activeClass);
+                lightBtn.classList.add(...inactiveClass);
+                darkBtn.classList.add('border-blue-500', 'bg-blue-50', 'text-blue-700');
+                darkBtn.classList.remove(...inactiveClass);
+            } else {
+                darkBtn.classList.remove(...activeClass);
+                darkBtn.classList.add(...inactiveClass);
+                lightBtn.classList.add('border-blue-500', 'bg-blue-50', 'text-blue-700');
+                lightBtn.classList.remove(...inactiveClass);
+            }
+        }
+
+        // ===== ПРОФИЛЬ =====
+        function saveProfile() {
+            const name   = (document.getElementById('profile-name')   || {}).value || '';
+            const family = (document.getElementById('profile-family') || {}).value || '';
+            const mail   = (document.getElementById('profile-mail')   || {}).value || '';
+            const msgEl  = document.getElementById('profile-save-msg');
+
+            const fd = new FormData();
+            fd.append('user_name',   name.trim());
+            fd.append('user_family', family.trim());
+            fd.append('user_mail',   mail.trim());
+
+            fetch('/update_profile', { method: 'POST', body: fd })
+                .then(r => r.json())
+                .then(data => {
+                    if (data.success) {
+                        msgEl.innerHTML = `<span class="text-green-600"><i class="fas fa-check-circle mr-1"></i>Сохранено!</span>`;
+                        // Обновить шапку
+                        const hdr = document.getElementById('header-username');
+                        if (hdr) hdr.textContent = data.user_name + ' ' + data.user_family;
+                        // Обновить вкладку «Аккаунт»
+                        const fullnameEl = document.getElementById('account-fullname');
+                        if (fullnameEl) fullnameEl.textContent = data.user_name + ' ' + data.user_family;
+                        const emailEl = document.getElementById('account-email');
+                        if (emailEl && data.user_mail) emailEl.textContent = data.user_mail;
+                    } else {
+                        msgEl.innerHTML = `<span class="text-red-600"><i class="fas fa-times-circle mr-1"></i>${data.error}</span>`;
+                    }
+                    setTimeout(() => { if (msgEl) msgEl.innerHTML = ''; }, 3000);
+                })
+                .catch(() => {
+                    msgEl.innerHTML = `<span class="text-red-600">Ошибка соединения</span>`;
+                });
+        }
+
+        // ===== ЗАДАЧНИК =====
+        const practiceProblems = [
+            { eq: 'x² − 5x + 6 = 0',   type: 'two',  x1:  3,   x2:  2   },
+            { eq: 'x² − 4x + 4 = 0',   type: 'one',  x1:  2               },
+            { eq: 'x² + 2x − 8 = 0',   type: 'two',  x1:  2,   x2: -4   },
+            { eq: '2x² − 3x + 1 = 0',  type: 'two',  x1:  1,   x2:  0.5 },
+            { eq: 'x² + 1 = 0',        type: 'none'                        },
+            { eq: 'x² − 6x + 9 = 0',   type: 'one',  x1:  3               },
+            { eq: 'x² − x − 6 = 0',    type: 'two',  x1:  3,   x2: -2   },
+            { eq: 'x² + 3x + 2 = 0',   type: 'two',  x1: -1,   x2: -2   },
+        ];
+
+        const practiceState = {};
+
+        function renderPracticeProblems() {
+            const container = document.getElementById('practice-container');
+            if (!container) return;
+            container.innerHTML = practiceProblems.map((p, i) => {
+                let inputArea = '';
+                if (p.type === 'none') {
+                    inputArea = `
+                        <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" id="pr-none-${i}" class="w-4 h-4 accent-blue-500">
+                            <span class="text-sm text-gray-600">Нет вещественных корней</span>
+                        </label>`;
+                } else if (p.type === 'one') {
+                    inputArea = `
+                        <div class="flex items-center gap-3">
+                            <span class="text-sm text-gray-600 font-medium">x₁ = x₂ =</span>
+                            <input type="number" id="pr-x1-${i}" step="any" placeholder="0"
+                                class="w-28 border-2 border-gray-200 rounded-lg px-3 py-2 text-center text-sm font-medium focus:outline-none focus:border-blue-500">
+                        </div>`;
+                } else {
+                    inputArea = `
+                        <div class="flex items-center gap-4 flex-wrap">
+                            <div class="flex items-center gap-2">
+                                <span class="text-sm text-gray-600 font-medium">x₁ =</span>
+                                <input type="number" id="pr-x1-${i}" step="any" placeholder="0"
+                                    class="w-28 border-2 border-gray-200 rounded-lg px-3 py-2 text-center text-sm font-medium focus:outline-none focus:border-blue-500">
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-sm text-gray-600 font-medium">x₂ =</span>
+                                <input type="number" id="pr-x2-${i}" step="any" placeholder="0"
+                                    class="w-28 border-2 border-gray-200 rounded-lg px-3 py-2 text-center text-sm font-medium focus:outline-none focus:border-blue-500">
+                            </div>
+                        </div>`;
+                }
+                return `
+                    <div id="pr-card-${i}" class="border border-gray-100 rounded-xl p-4 transition-all">
+                        <div class="flex items-start justify-between gap-4 flex-wrap">
+                            <div>
+                                <span class="text-xs font-bold text-gray-400 uppercase tracking-wider">Задача ${i + 1}</span>
+                                <p class="text-xl font-mono font-semibold text-dark mt-1">${p.eq}</p>
+                            </div>
+                            <button onclick="checkAnswer(${i})"
+                                class="flex-shrink-0 px-4 py-2 bg-blue-600 text-white text-sm font-semibold rounded-lg hover:bg-blue-700 transition-all">
+                                Проверить
+                            </button>
+                        </div>
+                        <div class="mt-3">${inputArea}</div>
+                        <div id="pr-result-${i}" class="mt-2"></div>
+                    </div>`;
+            }).join('');
+        }
+
+        function checkAnswer(i) {
+            const p = practiceProblems[i];
+            const resultEl = document.getElementById(`pr-result-${i}`);
+            const card     = document.getElementById(`pr-card-${i}`);
+            const EPS = 0.01;
+            let correct = false;
+            let correctAnswer = '';
+
+            if (p.type === 'none') {
+                correct = document.getElementById(`pr-none-${i}`).checked;
+                correctAnswer = 'Нет вещественных корней (D < 0)';
+            } else if (p.type === 'one') {
+                const v = parseFloat(document.getElementById(`pr-x1-${i}`).value);
+                correct = !isNaN(v) && Math.abs(v - p.x1) < EPS;
+                correctAnswer = `x₁ = x₂ = ${p.x1}`;
+            } else {
+                const v1 = parseFloat(document.getElementById(`pr-x1-${i}`).value);
+                const v2 = parseFloat(document.getElementById(`pr-x2-${i}`).value);
+                correct = !isNaN(v1) && !isNaN(v2) && (
+                    (Math.abs(v1 - p.x1) < EPS && Math.abs(v2 - p.x2) < EPS) ||
+                    (Math.abs(v1 - p.x2) < EPS && Math.abs(v2 - p.x1) < EPS)
+                );
+                correctAnswer = `x₁ = ${p.x1}, x₂ = ${p.x2}`;
+            }
+
+            practiceState[i] = correct;
+
+            card.classList.remove('border-gray-100', 'border-green-300', 'bg-green-50', 'border-red-300', 'bg-red-50');
+            if (correct) {
+                card.classList.add('border-green-300', 'bg-green-50');
+                resultEl.innerHTML = `<p class="text-sm text-green-700 font-medium"><i class="fas fa-check-circle mr-1"></i>Верно!</p>`;
+            } else {
+                card.classList.add('border-red-300', 'bg-red-50');
+                resultEl.innerHTML = `
+                    <p class="text-sm text-red-700 font-medium"><i class="fas fa-times-circle mr-1"></i>Неверно</p>
+                    <p class="text-sm text-gray-500 mt-0.5">Правильный ответ: <span class="font-semibold text-gray-700">${correctAnswer}</span></p>`;
+            }
+
+            const solved = Object.values(practiceState).filter(Boolean).length;
+            const scoreEl = document.getElementById('practice-score');
+            if (scoreEl) scoreEl.textContent = `${solved} / ${practiceProblems.length}`;
+        }
+    </script>
+
+    <!-- Кнопки профиля и настроек аккаунта в верхней левой части сайта -->
+    <script>
+    function openTabFromMenu(tabName) {
+        document.getElementById('dropdownMenu').classList.add('hidden');
+        const tabs = document.querySelectorAll('aside button, aside li, #tabs-list li');
+        tabs.forEach(tab => {
+            const text = tab.innerText.toLowerCase();
+            if (tabName === 'account' && (text.includes('аккаунт') || text.includes('профиль'))) {
+                tab.click();
+            }
+            if (tabName === 'settings' && text.includes('настройки')) {
+                tab.click();
+            }
+        });
+    }
+    </script>
+
+    <!-- Инициализация (после определения всех функций) -->
+    <script>
+        // Подсветить активную кнопку темы
+        updateThemeButtons(localStorage.getItem('theme') || 'light');
+
+        // Отрисовать задачник
+        renderPracticeProblems();
+
+        // Открыть вкладку из URL (?tab=settings после загрузки аватара)
+        const _urlTab = new URLSearchParams(window.location.search).get('tab');
+        if (_urlTab) {
+            const _tabBtn = document.querySelector(`.tab-button[data-tab="${_urlTab}"]`);
+            if (_tabBtn) { _tabBtn.click(); history.replaceState(null, '', window.location.pathname); }
+        }
+    </script>
+
+</body>
+</html>
